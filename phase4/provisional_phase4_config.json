@@ -1,0 +1,21 @@
+{
+  "phase": "4.11",
+  "status": "provisional_for_initial_Phase_5_experiments_not_ExDark_validated",
+  "primary_candidate": {
+    "gradient_operator": "Sobel_3x3",
+    "sigma": 0.7,
+    "downsample_factor": 2,
+    "method": "vector",
+    "epsilon": 1e-6,
+    "input": "Phase_3_normalized_luminance_float32",
+    "output": "structural_agreement_map_float32_0_to_1"
+  },
+  "important_ablation": {
+    "sigma": 0.7,
+    "downsample_factor": 2,
+    "method": "exponential"
+  },
+  "selection_note": "Vector at 2x sigma=0.7 is a practical exploratory trade-off: reduced false support vs exponential while retaining more tiny-edge support than vector sigma=1.0. It is not a proven detector optimum.",
+  "caution": "Tiny object support remains weak. In Phase 5 use residual/minimum feature retention; do not interpret low R as permission to erase features. Tune and confirm using ExDark validation only, keep ExDark test untouched.",
+  "note_on_thresholds": "The 0.02 Sobel candidate threshold and calibrated R cutoffs are only for Phase 4 diagnostic metrics; they are not part of the chosen R formula or Phase 5 feature gate."
+}

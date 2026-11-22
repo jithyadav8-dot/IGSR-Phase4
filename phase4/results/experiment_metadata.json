@@ -1,0 +1,135 @@
+{
+  "task": "Phase 4 Step 4.10 controlled-noise structural diagnostics",
+  "dataset": "synthetic low-light objects; NOT ExDark detector evaluation",
+  "seed": 2026,
+  "repeats": 3,
+  "sigma": 1.0,
+  "factors": [
+    2,
+    4
+  ],
+  "gradient_candidate_threshold": 0.02,
+  "methods": [
+    "exponential",
+    "vector"
+  ],
+  "threshold_calibration": "clean synthetic 16- and 24-pixel squares only; target 80% eligible-edge retention",
+  "calibrated_reliability_thresholds": {
+    "2": {
+      "exponential": 0.6362528800964355,
+      "vector": 0.640720009803772
+    },
+    "4": {
+      "exponential": 0.5121066570281982,
+      "vector": 0.3387654721736908
+    }
+  },
+  "scene_definitions": [
+    [
+      "square_2px",
+      "square",
+      2,
+      0.06,
+      0.12
+    ],
+    [
+      "square_4px",
+      "square",
+      4,
+      0.06,
+      0.12
+    ],
+    [
+      "square_8px",
+      "square",
+      8,
+      0.06,
+      0.12
+    ],
+    [
+      "square_16px",
+      "square",
+      16,
+      0.06,
+      0.12
+    ],
+    [
+      "line_2px",
+      "line",
+      2,
+      0.06,
+      0.12
+    ],
+    [
+      "line_4px",
+      "line",
+      4,
+      0.06,
+      0.12
+    ],
+    [
+      "weak_square_8px",
+      "square",
+      8,
+      0.06,
+      0.05
+    ]
+  ],
+  "noise_settings": [
+    {
+      "name": "clean",
+      "kind": "clean",
+      "gaussian_sigma": 0.0,
+      "peak_photons": null
+    },
+    {
+      "name": "gaussian_0.01",
+      "kind": "gaussian",
+      "gaussian_sigma": 0.01,
+      "peak_photons": null
+    },
+    {
+      "name": "gaussian_0.03",
+      "kind": "gaussian",
+      "gaussian_sigma": 0.03,
+      "peak_photons": null
+    },
+    {
+      "name": "gaussian_0.05",
+      "kind": "gaussian",
+      "gaussian_sigma": 0.05,
+      "peak_photons": null
+    },
+    {
+      "name": "poisson_300",
+      "kind": "poisson",
+      "gaussian_sigma": 0.0,
+      "peak_photons": 300
+    },
+    {
+      "name": "poisson_100",
+      "kind": "poisson",
+      "gaussian_sigma": 0.0,
+      "peak_photons": 100
+    },
+    {
+      "name": "poisson_30",
+      "kind": "poisson",
+      "gaussian_sigma": 0.0,
+      "peak_photons": 30
+    },
+    {
+      "name": "mixed_moderate",
+      "kind": "mixed",
+      "gaussian_sigma": 0.02,
+      "peak_photons": 100
+    },
+    {
+      "name": "mixed_strong",
+      "kind": "mixed",
+      "gaussian_sigma": 0.03,
+      "peak_photons": 30
+    }
+  ],
+  "note": "Processed normalized luminance noise simulation, not calibrated raw-camera physics. Synthetic edge metrics, not detector mAP."
+}
