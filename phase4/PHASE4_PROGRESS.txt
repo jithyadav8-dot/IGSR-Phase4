@@ -1,0 +1,132 @@
+PHASE 4 IMPLEMENTATION AND EVALUATION REPORT
+Date: 2026-11-30
+Repository: IGSR-phase-4, based on phase-4 commit 73343b1
+
+STATUS
+The Phase 4 implementation and prescribed investigation/validation work are
+complete for an experimental handoff to Phase 5. The method is NOT proven to
+identify all genuine object boundaries or improve detection. Small-object
+preservation remains imperfect; the selected variant has measurable trade-offs.
+The previous 20-image-only progress report is superseded by this report.
+
+WHAT CHANGED
+1. Added local_cosine to structural_reliability.py. It compares fine/coarse
+   gradient vectors over a 3x3 neighborhood using local energy normalization.
+   This reduces sensitivity to scale attenuation and small spatial shifts.
+   Original vector and exponential formulations are preserved as ablations.
+2. Fixed a real-image failure: Gaussian/area floating-point averaging can put
+   derived saturated luminance slightly above 1. Derived arrays are clipped to
+   their mathematical range. Invalid caller inputs are still rejected.
+3. Added phase4_pipeline.py and phase4_config.json as the consistent new entry
+   point: estimate_phase4(Phase3_luminance). Settings: Sobel 3x3, sigma .7,
+   factor 2, local_cosine, 3x3 local window, epsilon 1e-6. The original low-level
+   API defaults remain unchanged for reproducing earlier experiments.
+4. Added a controlled comparison and independent synthetic confirmation run,
+   full ExDark validation/annotation runner, CPU benchmark and regression tests.
+5. Updated README with use/reproduction instructions; recorded package versions.
+
+DATA AND SPLIT
+Extracted all 7,363 original ExDark images. Downloaded the separate official
+annotation archive using the link in the dataset repository:
+https://drive.google.com/file/d/1P3iO3UYn7KoBi5jiUkogJq96N6maZS1i/view
+The archive passes CRC verification and contains all 7,363 image annotations.
+Used all 1,800 official validation images across 12 classes and ten lighting
+categories. All 2,563 test images were excluded BEFORE decoding. The 3,000
+training images were not used for this validation. A different project-specific
+Phase 1 split was not available; reconcile that split before detector comparisons.
+Real evaluation caps the long side at 640 pixels without padding/upscaling.
+Original image files are unchanged. Bounding-box coordinates are interpreted
+using a 1-based bbGt origin and scaled/clipped into the evaluated image.
+Hashes, original dimensions, evaluated dimensions and noise membership are
+saved in results_full_validation/manifest.csv.
+
+OBJECTIVES 4.1-4.7: CORE STRUCTURAL RELIABILITY
+Existing Phase 3 luminance input, fine Sobel, Gaussian/downsample coarse image,
+coarse Sobel, spatial alignment and pixel-stride calibration were retained.
+The new consistency alternative is:
+R = clip(mean3(gf dot gc) /
+         (sqrt(mean3(|gf|^2)*mean3(|gc|^2)) + epsilon), 0, 1).
+Flat/unsupported regions produce zero, opposite directions provide no support.
+All 1,800 images passed finite-value, shape, dtype and [0,1] score checks for
+all three methods. The saturated-luminance failure is fixed and regression-tested.
+
+OBJECTIVE 4.8: SMALL-OBJECT INVESTIGATION AND PRESERVATION
+Existing size/factor/smoothing studies are preserved. New local comparison:
+702 method-level observations across clean/noisy development and confirmation
+shapes. Calibration uses separate clean 16/24-pixel squares. Confirmation uses
+new 3/6/10-pixel structures, contrast/background and seeds. The exploratory
+engineering acceptance rule prioritizes >=10 percentage-point improvement in
+small-boundary retention with <=10% relative increase in false support. This
+rule is stated explicitly; it is NOT a numerical requirement in the documents.
+
+                           Vector       Local cosine
+Development small retention 15.60%        27.83%
+Development false support    0.437%        0.398%
+Confirmation small retention13.43%        28.28%
+Confirmation false support   0.564%        0.418%
+Confirmation overall edges  24.97%        21.00%
+Confirmation candidate AP    0.3278        0.2076
+
+The small-boundary/false-support acceptance rule passed on both sets. Ranking
+AP and overall confirmation edge retention worsened. This is a retention-priority
+trade-off, not dominance over vector. Metrics use method-specific independently
+calibrated thresholds; the inference R map is NOT thresholded. Small retention
+is still low in absolute terms. Preserve residual/minimum-retention safeguards
+in Phase 5; do not erase features solely because R is low.
+Real annotation diagnostics cover 6,212 boxes, including 547 with evaluated
+area below 32*32 pixels. These are object-region measurements, not contour truth.
+
+OBJECTIVE 4.9: VISUALIZATION
+Saved ten full comparison figures (one per lighting category) and ten raw map
+bundles. Each shows real RGB/boxes, fine/coarse gradients and all three R maps.
+Also saved a clean/mixed-noise synthetic example with EXACT known boundaries.
+Representative outputs were visually checked. Real boxes are NOT exact contours.
+
+OBJECTIVE 4.10: NOISE VALIDATION
+Deterministic hash-based subset: ten images per lighting type, 100 total.
+Unmodified plus three Gaussian, three Poisson and two mixed-noise conditions.
+Three seeds per noisy condition, all methods sharing identical corruptions:
+100*(1+8*3)*3 = 7,500 method-level observations (2,500 input/corruption runs).
+Selected local mean R: unmodified .5079; Gaussian .01/.03/.05 gives
+.4836/.4425/.4245; Poisson 300/100/30 gives .4415/.4180/.3933.
+This supports noise sensitivity on the evaluated subset. It is NOT proof of
+semantic boundary discrimination. In reference-flat regions the mean score
+rises slightly under strong Gaussian noise; correlated-noise support remains
+a failure mode. The images already contain native noise. Added noise is a
+processed-luminance proxy, not calibrated physical RAW sensor corruption.
+
+OBJECTIVE 4.11: SELECTED CONFIGURATION AND COST
+Frozen retention-priority local_cosine configuration is in phase4_config.json.
+It is selected for controlled Phase 5 experiments, not as a proven detector
+optimum. Vector and exponential remain necessary downstream ablations.
+See results_local_agreement/runtime_benchmark.json for measured CPU runtime:
+640x640 float32 input, 5 warmups, 30 timed runs, two OpenCV threads, each method
+benchmarked separately after the full validation run finished. No learned
+parameters are introduced. Timing excludes RGB decoding, YOLO and GPU transfer;
+no FLOP or peak-memory claim is made.
+
+TESTS AND OUTPUT CHECKS
+80 automated tests pass. New checks cover attenuation tolerance, opposite
+vectors, flat regions, odd dimensions, nonmutation, saved configuration,
+annotation conversion, saturated inputs, split exclusion and duplicate names.
+Verified saved counts: 1,800 image manifest rows; 5,400 image-method rows;
+18,636 object-method rows; 7,500 noise-method rows; ten finite map bundles.
+
+HOW TO USE / REPRODUCE
+Run from the phase4 directory; see README.md for full commands.
+python -m unittest discover -v
+python evaluate_local_agreement.py
+python benchmark_phase4.py
+python run_phase4_validation.py --images '..\..\ExDark-data\ExDark' --annotations '..\..\ExDark_annotations.zip' --metadata '..\..\Exclusively-Dark-Image-Dataset-master\Groundtruth\imageclasslist.txt'
+
+For new code:
+from illumination_estimator import estimate_illumination
+from phase4_pipeline import estimate_phase4
+R = estimate_phase4(estimate_illumination(rgb_uint8)['luminance'])['reliability']
+
+WHAT IS STILL NOT ESTABLISHED
+Real-image exact-boundary accuracy (ExDark supplies boxes, not contour masks),
+perfect tiny-object preservation, generalization to structured/RAW noise, and
+improvement in YOLO detection metrics. These limits must accompany any completion
+claim. Phase 5/6/7 detection experiments must evaluate the trade-offs rather than
+assuming the higher small-boundary diagnostic implies higher detection recall.

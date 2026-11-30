@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "method": "vector",
+      "median_ms": 16.528350000044156,
+      "p90_ms": 17.767040000217094
+    },
+    {
+      "method": "local_cosine",
+      "median_ms": 21.772100000134742,
+      "p90_ms": 25.15788000014254
+    }
+  ],
+  "input": "640x640 float32 synthetic luminance",
+  "repeats": 30,
+  "warmups": 5,
+  "opencv_threads": 2,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.5.4",
+  "opencv": "5.0.0",
+  "scope": "fine/coarse extraction, calibration and ONE reliability method; excludes RGB/decode/YOLO/GPU",
+  "trainable_parameters": 0,
+  "limitation": "CPU wall time, not FLOPs or peak-memory measurement"
+}

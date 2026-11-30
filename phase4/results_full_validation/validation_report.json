@@ -1,0 +1,31 @@
+{
+  "official_validation_count": 1800,
+  "available_validation_count": 1800,
+  "available_test_images_excluded": 2563,
+  "images_passed": 1800,
+  "objects": 6212,
+  "small_objects_at_640": 547,
+  "noise_images": 100,
+  "noise_observations": 7500,
+  "methods": [
+    "exponential",
+    "vector",
+    "local_cosine"
+  ],
+  "input_policy": "Longest side capped at 640 with area interpolation; no upscaling or padding",
+  "sigma": 0.7,
+  "downsample_factor": 2,
+  "epsilon": 1e-06,
+  "local_window": 3,
+  "median_ms_three_methods": 33.09950000016215,
+  "p90_ms_three_methods": 47.572059999902216,
+  "numpy": "2.5.4",
+  "opencv": "5.0.0",
+  "limitations": [
+    "Boxes are NOT contours; within-box gradients are not verified object boundaries",
+    "Outside boxes can contain genuine unannotated structures",
+    "Noise study uses processed luminance proxies, not RAW sensor calibration",
+    "No detector trained; no mAP claim",
+    "Official split used; no project-specific Phase 1 split was available"
+  ]
+}

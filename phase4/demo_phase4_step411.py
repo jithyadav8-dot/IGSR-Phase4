@@ -56,7 +56,7 @@ def main():
     plot_tradeoffs(shortlisted, args.output_dir/"config_tradeoffs.png")
     print(f"Saved {len(rows)} paired-method measurements to {args.output_dir}")
     for r in shortlisted:
-        print(f'{r["method"]:11} factor={r["factor"]} σ={r["sigma"]:.1f}: '
+        print(f'{r["method"]:11} factor={r["factor"]} sigma={r["sigma"]:.1f}: '
               f'edge={r["mean_edge_retention"]:.3f} tiny={r["mean_small_edge_retention"]:.3f} '
               f'false={r["mean_false_support"]:.4f} AP={r["mean_candidate_ap"]:.3f} '
               f'pareto={r["pareto_optimal"]}')

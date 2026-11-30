@@ -1,0 +1,16 @@
+{
+  "status": "selected_for_phase5_experiments_with_documented_limitations",
+  "gradient_operator": "Sobel_3x3",
+  "sigma": 0.7,
+  "downsample_factor": 2,
+  "method": "local_cosine",
+  "epsilon": 0.000001,
+  "local_window": 3,
+  "selection_basis": "Prioritize small-boundary retention with no more than 10% relative increase in false support versus vector. Synthetic confirmation passed. This is an engineering rule, not a threshold specified by the source documents.",
+  "limitations": [
+    "Candidate-ranking AP and overall confirmation edge retention are worse than vector; keep vector as a mandatory ablation.",
+    "Tiny-boundary preservation remains imperfect. Do not use R alone to erase features.",
+    "This score is structural agreement, not a probability of a genuine object boundary.",
+    "No detection improvement or universal optimality is established."
+  ]
+}

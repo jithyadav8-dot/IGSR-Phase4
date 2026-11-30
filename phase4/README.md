@@ -1,4 +1,66 @@
-# IGSR — Phase 4.11: parameter selection (provisional)
+# IGSR Phase 4: updated implementation and validation
+
+The current implementation adds `local_cosine` agreement and a numerical fix
+for rounding overshoot after smoothing saturated luminance. The original
+`vector` and `exponential` methods remain available for reproducible ablations.
+
+Use the configuration-backed entry point for new experiments:
+
+```python
+from illumination_estimator import estimate_illumination
+from phase4_pipeline import estimate_phase4
+
+Y = estimate_illumination(rgb_uint8)["luminance"]
+result = estimate_phase4(Y)
+R = result["reliability"]  # same spatial dimensions, float32, [0, 1]
+```
+
+`phase4_config.json` selects Sobel 3x3, sigma=0.7, factor=2, local cosine
+agreement over 3x3 neighborhoods, epsilon=1e-6. Low-level legacy defaults
+are unchanged. This is a retention-priority experimental selection: small-edge
+retention improves, but candidate AP and confirmation overall edge retention
+decline. It is not a universally superior detector configuration. No threshold
+used in diagnostic evaluation is applied to the returned R map.
+
+The local score is `clip(mean3(gf dot gc) /
+(sqrt(mean3(|gf|^2) * mean3(|gc|^2)) + epsilon), 0, 1)`.
+This tolerates coarse amplitude attenuation without multiplying noisy fine
+gradients by an arbitrary gain. It still can support correlated noise and
+cannot recover structures lost through underexposure.
+
+## Reproduce the new checks
+
+Run from this directory, using the extracted image archive and the separate
+official annotation ZIP. The supplied `imageclasslist.txt` freezes the official
+split. If Phase 1 used another split, reconcile that split before detector
+comparisons; this run does not assert equivalence to an unavailable split.
+
+```powershell
+python -m unittest discover -v
+python evaluate_local_agreement.py
+python benchmark_phase4.py
+python run_phase4_validation.py --images '..\..\ExDark-data\ExDark' --annotations '..\..\ExDark_annotations.zip' --metadata '..\..\Exclusively-Dark-Image-Dataset-master\Groundtruth\imageclasslist.txt'
+```
+
+- `results_local_agreement/`: synthetic development and separate confirmation
+  measurements, explicit selection policy, thresholds, known-boundary figure
+  and runtime measurements. Thresholds are fitted on separate clean large shapes.
+- `results_full_validation/`: full validation image and object-region tables,
+  image/annotation hashes, stratified noise measurements and figures with boxes.
+  Real-image input scale is capped at 640 pixels on the long side, without
+  upscaling/padding. Objects under 32x32 pixel area at this scale are tagged small.
+- Official test images are excluded before decoding. The noise subset is chosen
+  by a fixed hash rule, ten images per lighting category, not by their scores.
+- Bounding boxes indicate object regions, **not true contours**. Gradient-based
+  real-image summaries are descriptive, not boundary precision/recall or mAP.
+- Synthetic noise is applied to normalized processed luminance, not sensor RAW.
+
+`requirements-validated.txt` records the package versions used for this run.
+The report `PHASE4_PROGRESS.txt` records completion evidence and remaining
+scientific limitations. Preserve residual/minimum feature retention in the next
+phase and compare all three R formulations in downstream detection experiments.
+
+## Archived original Phase 4.11 selection
 
 This bundle extends **Phase 4.10** and preserves all prior core algorithms. The new code is `config_selection.py`, `demo_phase4_step411.py`, `test_config_selection.py`. The previous code and tests are kept, so you can compare results side by side.
 

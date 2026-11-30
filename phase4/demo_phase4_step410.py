@@ -179,10 +179,10 @@ def run_real_preview(image_path: Path, outdir: Path, *, seed: int, factor: int, 
                                   ('Luminance', 'Exponential R', 'Vector R')):
             ax.imshow(arr, cmap='gray' if label == 'Luminance' else 'viridis',
                       vmin=0, vmax=1)
-            ax.set_title(('Original preview' if i == 0 else 'Simulated mixed noise') + ' — ' + label,
+            ax.set_title(('Unmodified input' if i == 0 else 'Simulated mixed noise') + ' — ' + label,
                          fontsize=9)
             ax.axis('off')
-    fig.suptitle('Notebook-rendered scene: qualitative only, NOT ExDark ground truth')
+    fig.suptitle('Real-scene input: qualitative only, no object-boundary ground truth')
     fig.tight_layout()
     fig.savefig(outdir / 'notebook_preview_noise_comparison.png', dpi=150)
     plt.close(fig)

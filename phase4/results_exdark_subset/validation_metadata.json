@@ -1,0 +1,36 @@
+{
+  "official_validation_count": 1800,
+  "available_validation_count": 20,
+  "available_test_images_excluded": 0,
+  "config": {
+    "sigma": 0.7,
+    "downsample_factor": 2,
+    "method": "vector",
+    "epsilon": 1e-06
+  },
+  "seed": 2026,
+  "repeats": 3,
+  "observations": 500,
+  "lighting_types": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "opencv": "5.0.0",
+  "numpy": "2.5.4",
+  "status": "real_validation_subset_diagnostics_only",
+  "limitations": [
+    "No verified object contours: gradient masks are descriptive proxies",
+    "Unmodified real images may already contain sensor noise",
+    "Synthetic corruptions of normalized luminance are not calibrated RAW sensor noise",
+    "No parameter selection on these images; existing configuration evaluated unchanged",
+    "No detection accuracy or Phase 4 completion claimed"
+  ]
+}

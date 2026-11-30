@@ -1,0 +1,5 @@
+{
+  "minimum_small_retention_gain": 0.1,
+  "maximum_false_support_ratio": 1.1,
+  "note": "Engineering acceptance rule; AP trade-off reported separately"
+}

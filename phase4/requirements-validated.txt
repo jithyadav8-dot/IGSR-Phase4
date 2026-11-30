@@ -1,0 +1,5 @@
+# Versions used for the recorded Windows CPU validation run.
+numpy==2.5.4
+opencv-python==5.0.0.93
+matplotlib==3.9.0
+pillow==12.3.0

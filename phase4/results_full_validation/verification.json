@@ -1,0 +1,11 @@
+{
+  "validation_images": 1800,
+  "image_method_rows": 5400,
+  "object_method_rows": 18636,
+  "noise_method_rows": 7500,
+  "lighting_types": 10,
+  "classes": 12,
+  "saved_map_bundles": 10,
+  "tests_passed": 80,
+  "integrity": "passed"
+}

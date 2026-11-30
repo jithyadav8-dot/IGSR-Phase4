@@ -1,0 +1,20 @@
+{
+  "thresholds": {
+    "vector": 0.6768784523010254,
+    "local_cosine": 0.8516555428504944
+  },
+  "policy": {
+    "minimum_small_retention_gain": 0.1,
+    "maximum_false_support_ratio": 1.1,
+    "note": "Engineering acceptance rule; AP trade-off reported separately"
+  },
+  "acceptance": {
+    "development": true,
+    "confirmation": true
+  },
+  "sigma": 0.7,
+  "factor": 2,
+  "local_window": 3,
+  "observations": 702,
+  "limitation": "Synthetic confirmation only; no real contour or detection claims"
+}

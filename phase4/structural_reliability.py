@@ -130,6 +130,11 @@ def extract_coarse_gradients(
         dsize=(coarse_width, coarse_height),
         interpolation=cv2.INTER_AREA,
     )
+    # Both operations are convex averages of valid luminance, but floating-point
+    # accumulation can overshoot 1 by a few ulps on saturated real images.
+    # Enforce the known range on these derived images, not on caller input.
+    smoothed = np.clip(smoothed, 0.0, 1.0)
+    downsampled = np.clip(downsampled, 0.0, 1.0)
 
     # Compute coarse gradients using the SAME Sobel convention as Step 1.
     coarse = extract_fine_gradients(downsampled)
@@ -237,6 +242,9 @@ def compute_structural_reliability(
     method:
         'exponential': the original proposal's magnitude-agreement equation.
         'vector': orientation AND magnitude agreement (candidate alternative).
+        'local_cosine': energy-normalized vector agreement pooled over 3x3
+        neighborhoods. Tolerates coarse amplitude attenuation and edge shifts;
+        may assign support to spatially correlated noise. Validate the trade-off.
     epsilon:
         Strictly positive numerical stabilization constant. In 'exponential'
         it is added to a sum of gradient magnitudes (magnitude units); in
@@ -256,8 +264,8 @@ def compute_structural_reliability(
         Neither score alone establishes whether an image region is useful
         for detection; this will require separate Phase 5 validation.
     """
-    if method not in ("exponential", "vector"):
-        raise ValueError("method must be 'exponential' or 'vector'")
+    if method not in ("exponential", "vector", "local_cosine"):
+        raise ValueError("method must be exponential, vector or local_cosine")
     if (isinstance(epsilon, (bool, np.bool_)) or
         not isinstance(epsilon, (int, float, np.integer, np.floating)) or
         not np.isfinite(epsilon) or epsilon <= 0):
@@ -291,6 +299,19 @@ def compute_structural_reliability(
         # Original IGSR research proposal, with calibrated coarse magnitude.
         disagreement = np.abs(ef - ec) / (ef + ec + eps)
         reliability = np.exp(-disagreement)
+    elif method == "local_cosine":
+        # Compare vector fields over a 3x3 neighborhood. Energy normalization
+        # tolerates coarse-scale attenuation; pooling reduces sensitivity to
+        # subpixel edge shifts. This remains a heuristic, not an edge probability.
+        # Flat/unsupported regions score zero, and opposite directions do not
+        # provide positive evidence. No maximum over neighbors (noise cherry-pick).
+        def local(a):
+            return cv2.boxFilter(a, -1, (3, 3), normalize=True,
+                                 borderType=cv2.BORDER_REFLECT_101)
+        dot = local(fx * cx + fy * cy)
+        energy_f = np.maximum(local(fx * fx + fy * fy), 0)
+        energy_c = np.maximum(local(cx * cx + cy * cy), 0)
+        reliability = np.clip(dot / (np.sqrt(energy_f * energy_c) + eps), 0, 1)
     else:
         # Normalized vector agreement: two vector fields must have similar
         # strengths AND directions. The epsilon term also limits accidental

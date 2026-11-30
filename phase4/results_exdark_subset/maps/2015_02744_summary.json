@@ -1,0 +1,20 @@
+{
+  "source_image": "C:\\Users\\Jagajith Yadav\\Desktop\\IGSR\\phase3\\sample\\2015_02744.jpg",
+  "image_shape": [
+    640,
+    480,
+    3
+  ],
+  "sigma": 0.7,
+  "downsample_factor": 2,
+  "figure": "results_exdark_subset\\maps\\2015_02744_phase49.png",
+  "diagnostics": {
+    "mean_darkness": 0.79915,
+    "fine_gradient_p99": 0.44895,
+    "strong_gradient_threshold": 0.04648,
+    "strong_gradient_fraction": 0.22946,
+    "exponential_mean_on_strong_gradients": 0.72497,
+    "vector_mean_on_strong_gradients": 0.64734,
+    "boxes": []
+  }
+}

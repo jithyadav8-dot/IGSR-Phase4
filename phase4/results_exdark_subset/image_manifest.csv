@@ -1,0 +1,21 @@
+file,category,lighting,environment,split,path,sha256,group,width,height
+2015_00968.jpg,2,6,2,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_00968.jpg,b1274b3d0d50c5cd1b074795dc67b4328928462e2cbe4c2d22d92a983b0a6f31,holdout,640,418
+2015_02273.jpg,4,6,2,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_02273.jpg,ac4b26f1a18b234ab73428b7883d663f39558bda8472f645c677940e43ba001b,development,960,640
+2015_02725.png,5,10,2,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_02725.png,a03e281a17053f7cd4f24ce48fbcc38f4e86b6bce3a3d14b085bc464c7172599,development,480,640
+2015_02744.jpg,5,4,2,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_02744.jpg,b9a77036d537e8fa3d36153be195ae987e588037084fe8cef448beffa19505dc,holdout,480,640
+2015_03407.jpg,6,1,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_03407.jpg,c86a3c151944362ed442ec715ddea7b4791fcff776815122b9a43be4a0ef14db,development,640,480
+2015_04031.jpg,7,8,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04031.jpg,75d545555dafece2a88c21b1855655d705ee5ddd6e9379d6808503cd615dc0ac,holdout,640,480
+2015_04048.jpg,7,8,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04048.jpg,d97b936d9b07335e1d8ab5010da83a74e03426613ecc84e0a9c22a2a74c16cb1,development,457,640
+2015_04093.jpg,7,9,2,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04093.jpg,003b4a315e860e76c21554dc81ac4dbb093423179b13c6b7c3395ef4db8976af,holdout,640,427
+2015_04112.jpg,7,7,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04112.jpg,1657771195cbfe8a74e04043c67276239c0a04069ad57f2420624ba352c8dadc,development,428,640
+2015_04113.jpg,7,3,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04113.jpg,b0703ca8d1b5f73f1b7ed7e496606a147a3b21dcf71e168fa52ec0afbe77fef6,holdout,440,337
+2015_04681.jpg,8,3,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04681.jpg,05a183941ef863f212e2482a1b2c3a9102b0912bf6af590d4fd1db266fcdaa17,development,480,640
+2015_04714.JPEG,8,2,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04714.JPEG,7bcf5ed274e0a568535ad5ef56783440e28f922d1d607a3c3501d1898ad0b472,holdout,500,333
+2015_04730.JPG,8,1,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_04730.JPG,e4e06a37338fe7914e7c083edff034d0088e535b74d72468490f0b5d9667abf0,holdout,4000,3000
+2015_06563.jpg,11,10,2,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_06563.jpg,2478de0f82c001857c4f400554d078ee28c5853ef4384e8034c79a93b0d9faec,holdout,640,427
+2015_06597.jpg,11,2,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_06597.jpg,90906f7d6bf8e142ad7375c6e46688817241fe69ccb179dd0079395bd341549b,development,640,427
+2015_06598.jpg,11,9,2,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_06598.jpg,dd61b3dae1562b2857a386f06fe9c0f0ba00a40b18063593a6654cafc9ca736e,development,640,427
+2015_06627.JPEG,11,5,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_06627.JPEG,d9687c804681c7f0416a21673e3abf76737fd8671fe6787a39689ac453c81784,holdout,500,346
+2015_06635.JPEG,11,4,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_06635.JPEG,7fd315a0d41b52d3e9095b866ba0611c620303b8c770d8cc1aa32ee50c503a6a,development,500,375
+2015_07158.JPEG,12,7,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_07158.JPEG,9c2e8645456f6fb6b011b6737cddfbed53a65cd34cd429cf56c5ea9a2f15ec0f,holdout,500,334
+2015_07164.JPEG,12,5,1,2,C:\Users\Jagajith Yadav\Desktop\IGSR\phase3\sample\2015_07164.JPEG,bc863f2fef763749feb8e750f3e1414ff9087fdcd3e735c9c5e00fb2d9c34601,development,375,500
